@@ -1,0 +1,33 @@
+{
+  "identifier": "DirectQuickStart",
+  "name": "Direct Quick Start",
+  "version": "1.2.1",
+  "author": "belpyro",
+  "license": "MIT",
+  "ksp_version": "1.12.5",
+  "abstract": "Choose a save and destination on the loading screen and optionally start automatically.",
+  "description": "Choose a save and destination on the loading screen and optionally start automatically. Tested with KSP 1.12.5. Automatic startup is disabled until a save is selected and enabled. Existing saved preferences are read normally.",
+  "tags": [
+    "plugin",
+    "convenience"
+  ],
+  "plugins": [
+    "DirectQuickStart.dll"
+  ],
+  "resources": [
+    "PluginData/settings.example.cfg",
+    "DirectQuickStart.version"
+  ],
+  "documents": [
+    "README.md",
+    "LICENSE"
+  ],
+  "suggests": [
+    {
+      "name": "Kopernicus"
+    },
+    {
+      "name": "RP-1"
+    }
+  ]
+}

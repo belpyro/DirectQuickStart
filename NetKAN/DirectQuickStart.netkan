@@ -1,0 +1,40 @@
+{
+  "name": "Direct Quick Start",
+  "author": "belpyro",
+  "abstract": "Choose a save and destination on the loading screen and optionally start automatically.",
+  "description": "Choose a save and destination on the loading screen and optionally start automatically. Tested with KSP 1.12.5. Automatic startup is disabled until a save is selected and enabled. Existing saved preferences are read normally.",
+  "identifier": "DirectQuickStart",
+  "license": "MIT",
+  "tags": [
+    "plugin",
+    "convenience"
+  ],
+  "ksp_version": "1.12.5",
+  "spec_version": "v1.26",
+  "ksp_version_strict": true,
+  "release_status": "stable",
+  "resources": {
+    "homepage": "https://github.com/belpyro/DirectQuickStart",
+    "repository": "https://github.com/belpyro/DirectQuickStart",
+    "bugtracker": "https://github.com/belpyro/DirectQuickStart/issues"
+  },
+  "install": [
+    {
+      "file": "GameData/DirectQuickStart",
+      "install_to": "GameData"
+    }
+  ],
+  "suggests": [
+    {
+      "name": "Kopernicus"
+    },
+    {
+      "name": "RP-1"
+    }
+  ],
+  "$kref": "#/ckan/github/belpyro/DirectQuickStart/asset_match/^DirectQuickStart-[0-9]+\\.[0-9]+\\.[0-9]+\\.zip$",
+  "$vref": "#/ckan/ksp-avc",
+  "x_netkan_github": {
+    "prereleases": false
+  }
+}
