@@ -1,94 +1,92 @@
-# Direct Quick Start для KSP 1.12.5
+# Direct Quick Start for KSP 1.12.5
 
-При первой установке автозапуск выключен, сохранение не выбрано.
-Выберите карьеру на экране загрузки и включите Auto-start для следующих запусков.
-Внизу экрана загрузки расположена полноширинная панель с Auto-start
-и выбором сцены. Слева над ней находится переключатель сохранений.
-Кнопка Save list открывает список, ширина которого зависит от длины имён.
-Escape закрывает открытый список или переключает текущий запуск на главное меню.
-Настройки сохраняются в `GameData/DirectQuickStart/PluginData/settings.cfg`.
+On first installation, automatic startup is disabled and no save is selected.
+Choose a career on the loading screen and enable Auto-start for future launches.
+A full-width panel at the bottom of the loading screen contains Auto-start and
+the destination scene selector. The save selector is above it on the left.
+The Save list button opens a list whose width adapts to the save names.
+Escape closes the open list or sends the current launch to the main menu.
+Settings are stored in `GameData/DirectQuickStart/PluginData/settings.cfg`.
 
-После возвращения фокуса, смены разрешения или уведомления Unity
-об изменении дисплеев мод восстанавливает масштаб штатных слоёв KSP
-по текущим настройкам игры. Масштаб панели приложений дополнительно
-учитывает `UI_SCALE_APPS`.
+After focus is restored, the resolution changes, or Unity reports a display
+change, the mod reapplies the scale of the stock KSP UI layers using the current
+game settings. The application launcher scale also includes `UI_SCALE_APPS`.
 
-Main Menu инициализируется под экраном загрузки. Переход запускается после
-штатного сигнала готовности, без отсчёта. Это сохраняет запуск
-`Kopernicus.RuntimeUtility` и загрузку таблицы стоимости деталей
-`RP0.EntryCostStorage`. Если проверка не проходит, показывается обычное
-меню. RP‑1 и Kopernicus не требуют дополнительных патчей.
+The Main Menu initializes behind the loading screen. The transition starts after
+the stock readiness signal, without a countdown. This preserves startup of
+`Kopernicus.RuntimeUtility` and loading of the `RP0.EntryCostStorage` part cost
+table. If the check fails, the normal menu is shown. RP-1 and Kopernicus require
+no additional patches.
 
-VAB, SPH, станция слежения и последний аппарат открываются через
-космический центр, чтобы RP‑1 успел загрузить данные стартовых комплексов.
-При выборе полёта сначала используется сохранённый активный аппарат.
-Если его нет, используется сохранённый идентификатор из старого QuickStart,
-если аппарат ещё существует. При отсутствии обоих откроется космический центр.
+The VAB, SPH, Tracking Station and last vessel are opened through the Space Center
+so RP-1 can load launch-complex data. When Flight is selected, the saved active
+vessel is tried first. If unavailable, the vessel identifier saved by the old
+QuickStart is used if that vessel still exists. If neither is available, the
+Space Center opens.
 
-Старый QuickStart может оставаться установленным. Direct Quick Start
-отключает его автопереходы в памяти и сохраняет его сценарий для старых
-сохранений. Для возврата к прежнему поведению достаточно удалить папку
-`GameData/DirectQuickStart`.
+The old QuickStart may remain installed. Direct Quick Start disables its
+automatic transitions in memory and preserves its scenario for older saves.
+Remove `GameData/DirectQuickStart` to restore the previous behavior.
 
-Сборка и тесты:
+Build and test:
 
 ```sh
 python3 build.py --ksp-root /path/to/KSP
 ```
 
-## Пакет релиза и метаданные CKAN
+## Release packages and CKAN metadata
 
-`release.json` задаёт версию 1.2.1, совместимость с KSP 1.12.5, зависимости
-и точный список файлов пакета. После успешной сборки автоматически запускается
-`scripts/package.py`. Результат:
+`release.json` defines version 1.2.1, KSP 1.12.5 compatibility, dependencies
+and the exact list of packaged files. A successful build automatically runs
+`scripts/package.py`. Its outputs are:
 
 - `dist/DirectQuickStart-1.2.1.zip`
 - `dist/DirectQuickStart-1.2.1.zip.sha256`
 - `dist/DirectQuickStart-1.2.1.ckan`
 - `dist/DirectQuickStart.version`
 
-CKAN устанавливает только каталог `GameData/DirectQuickStart` из ZIP. В него входят
-собственные DLL, ресурсы, файл версии, README и лицензия MIT. Библиотеки игры
-и сторонних модов, рабочие настройки, сохранения и резервные копии исключены.
-`NetKAN/DirectQuickStart.netkan` подготовлен для GitHub Releases; наличие этого
-файла само по себе не добавляет мод в общий каталог CKAN. Ссылки метаданных
-рассчитаны на тег `v1.2.1` и станут доступны после публикации релиза.
+CKAN installs only `GameData/DirectQuickStart` from the ZIP. It contains this mod's DLLs,
+resources, version file, README and MIT license. Game and third-party mod
+libraries, working settings, saves and backups are excluded.
+`NetKAN/DirectQuickStart.netkan` is prepared for GitHub Releases; its presence alone
+does not add the mod to the public CKAN catalog. Metadata URLs use the
+`v1.2.1` release tag and are available once that release is published.
 
-После изменения `release.json` обновите исходные метаданные перед сборкой:
+After changing `release.json`, synchronize source metadata before building:
 
 ```sh
 python3 scripts/package.py --sync-metadata
 ```
 
-Рабочий `PluginData/settings.cfg` не входит в пакет, чтобы обновления CKAN
-не заменяли пользовательские настройки. Для ручной настройки скопируйте
-`PluginData/settings.example.cfg` в `PluginData/settings.cfg` и отредактируйте копию.
+The working `PluginData/settings.cfg` is excluded so CKAN updates do not replace
+user settings. For manual configuration, copy `PluginData/settings.example.cfg`
+to `PluginData/settings.cfg` and edit the copy.
 
 ## CI/CD
 
-`.github/workflows/ci.yml` запускается при push, pull request и вручную.
-Среда — GitHub-hosted Ubuntu 24.04, Python 3.12 и Mono/.NET Framework 4.8.
-Официальные Actions закреплены по проверенным SHA коммитов. Публичные API
-KSP, зависимости модов и схемы CKAN закреплены по SHA-256 в `ci.json`.
-Приватные DLL игры и персональный токен для сборки не требуются.
+`.github/workflows/ci.yml` runs on pushes, pull requests and manual workflow
+runs. It uses GitHub-hosted Ubuntu 24.04, Python 3.12 and Mono/.NET Framework
+4.8 references. Official Actions are pinned to verified commit SHAs. Public KSP
+API archives, mod dependencies and CKAN schemas are pinned by SHA-256 in `ci.json`.
+No private game DLLs or personal access token are required for the build.
 
-Для локального повторения установите Mono (`mcs`, `mono`, `monodis`) и выполните:
+To run the same pipeline locally, install Mono (`mcs`, `mono`, `monodis`) and run:
 
 ```sh
 python3 -m pip install -r requirements-ci.txt
 python3 scripts/ci.py check
 ```
 
-Пайплайн заново создаёт `dist/`, запускает доступные без настоящей игры
-проверки, валидирует метаданные и состав ZIP, записывает `dist/ci-report.json`.
-В отчёте отдельно перечислены интеграционные проверки, требующие настоящих
-KSP/Unity. Артефакт Actions содержит ZIP, SHA-256, `.ckan`, `.version` и отчёт.
+The pipeline recreates `dist/`, runs checks that do not require a live game,
+validates metadata and ZIP contents, and writes `dist/ci-report.json`. The report
+separately lists integration checks that require real KSP/Unity. The Actions
+artifact contains the ZIP, SHA-256 file, `.ckan`, `.version` and report.
 
-Для выпуска обновите версию в `release.json` и атрибутах сборки, выполните
-`python3 scripts/package.py --sync-metadata`, сохраните изменения коммитом
-и отправьте соответствующий тег `vX.Y.Z`. Тег должен точно совпадать с версией
-в манифесте. Публикация разрешена только после успешной сборки по push тега
-в соответствующий репозиторий `belpyro`; PR, форки и ручная проверка не публикуют
-релиз. Сначала создаётся draft, затем проверяются хеши всех загруженных файлов,
-и только после этого релиз становится публичным. Повторный запуск может
-восстановить draft, но не заменяет файлы существующего публичного релиза.
+To release, update `release.json` and assembly versions, synchronize metadata
+with `python3 scripts/package.py --sync-metadata`, commit the changes and push
+a matching `vX.Y.Z` tag. The tag must exactly match the manifest version.
+Publication requires a successful build triggered by a tag push to this mod's
+`belpyro` repository; PRs, forks and manual checks do not publish releases.
+A draft is created first, all uploaded file hashes are checked, and only then
+is the release made public. Retries may repair a draft but never replace files
+in an existing public release.
